@@ -9,7 +9,9 @@ import dev.tcoustic.leasing.leasing.LeasingApplicationStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class LeasingApplicationService {
@@ -55,7 +57,12 @@ public class LeasingApplicationService {
             throw new IllegalStateException("Only NEW applications can be processed");
         }
 
-        LeasingApplicationStatus decision = decisionService.evaluate(app.getAmount());
+        BigDecimal effectiveIncome = Optional.ofNullable(app.getCustomerIncome())
+                .orElseGet(() -> Optional.ofNullable(app.getCustomer())
+                        .map(Customer::getIncome)
+                        .orElse(null));
+
+        LeasingApplicationStatus decision = decisionService.evaluate(app.getAmount(), effectiveIncome);
         app.setStatus(decision);
 
         return repository.save(app);

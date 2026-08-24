@@ -6,5 +6,6 @@ import java.math.BigDecimal;
 
 public record LeasingApplicationRequest(
         @NotNull Long customerId,
-        @NotNull @DecimalMin("100.00") BigDecimal amount
+        @NotNull @DecimalMin("100.00") BigDecimal amount,
+        @DecimalMin("0.00") BigDecimal customerIncome // Optional
 ) {}

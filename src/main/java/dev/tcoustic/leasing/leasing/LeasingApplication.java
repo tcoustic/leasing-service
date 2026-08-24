@@ -20,6 +20,9 @@ public class LeasingApplication {
     @Column(nullable = false)
     private BigDecimal amount;
 
+    @Column(name = "customer_income")
+    private BigDecimal customerIncome;
+
     @Column(name = "vehicle_model", nullable = false)
     private String vehicleModel;
 
@@ -44,6 +47,8 @@ public class LeasingApplication {
     public void setCustomer(Customer customer) { this.customer = customer; }
     public BigDecimal getAmount() { return amount; }
     public void setAmount(BigDecimal amount) { this.amount = amount; }
+    public BigDecimal getCustomerIncome() { return customerIncome; }
+    public void setCustomerIncome(BigDecimal customerIncome) { this.customerIncome = customerIncome; }
     public String getVehicleModel() { return vehicleModel; }
     public void setVehicleModel(String vehicleModel) { this.vehicleModel = vehicleModel; }
     public LeasingApplicationStatus getStatus() { return status; }
