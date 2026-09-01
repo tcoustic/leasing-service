@@ -35,6 +35,7 @@ public class LeasingApplication {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
+    @Builder.Default
     private LeasingApplicationStatus status = LeasingApplicationStatus.NEW;
 
     @Column(name = "created_at", nullable = false, updatable = false)
