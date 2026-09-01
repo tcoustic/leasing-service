@@ -32,12 +32,13 @@ public class LeasingApplicationService {
     public LeasingApplication createApplication(LeasingApplicationRequest request) {
         Customer customer = customerService.getCustomer(request.customerId());
 
-        LeasingApplication app = new LeasingApplication();
-        app.setCustomer(customer);
-        app.setAmount(request.amount());
-        app.setVehicleModel(request.vehicleModel());
-        app.setCustomerIncome(request.customerIncome());
-        app.setStatus(LeasingApplicationStatus.NEW);
+        LeasingApplication app = LeasingApplication.builder()
+                .customer(customer)
+                .amount(request.amount())
+                .vehicleModel(request.vehicleModel())
+                .customerIncome(request.customerIncome())
+                .status(LeasingApplicationStatus.NEW)
+                .build();
 
         return repository.save(app);
     }

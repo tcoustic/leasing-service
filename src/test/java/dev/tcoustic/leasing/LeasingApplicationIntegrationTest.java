@@ -49,12 +49,12 @@ class LeasingApplicationIntegrationTest {
         Customer customer = createCustomer("Alice", "alice@example.com", new BigDecimal("1000.00"));
 
         // Application includes higher income (10,000) -> 20,000 / 10,000 = ratio 2.0 (APPROVED)
-        LeasingApplicationRequest request = new LeasingApplicationRequest(
-                customer.getId(),
-                new BigDecimal("20000.00"),
-                "Toyota Corolla",
-                new BigDecimal("10000.00")
-        );
+        LeasingApplicationRequest request = LeasingApplicationRequest.builder()
+                .customerId(customer.getId())
+                .amount(new BigDecimal("20000.00"))
+                .vehicleModel("Toyota Corolla")
+                .customerIncome(new BigDecimal("10000.00"))
+                .build();
 
         Long appId = createApplication(request);
         assertDecisionResult(appId, LeasingApplicationStatus.APPROVED);
@@ -68,12 +68,11 @@ class LeasingApplicationIntegrationTest {
 
         // Application has NO income -> Falls back to 5,000 profile income.
         // 20,000 / 5,000 = ratio 4.0 (MANUAL_REVIEW)
-        LeasingApplicationRequest request = new LeasingApplicationRequest(
-                customer.getId(),
-                new BigDecimal("20000.00"),
-                "Toyota Corolla",
-                null
-        );
+        LeasingApplicationRequest request = LeasingApplicationRequest.builder()
+                .customerId(customer.getId())
+                .amount(new BigDecimal("20000.00"))
+                .vehicleModel("Toyota Corolla")
+                .build();
 
         Long appId = createApplication(request);
         assertDecisionResult(appId, LeasingApplicationStatus.MANUAL_REVIEW);
@@ -86,12 +85,11 @@ class LeasingApplicationIntegrationTest {
         Customer customer = createCustomer("Charlie", "charlie@example.com", null);
 
         // Application has NO income -> Static fallback used (5,000 <= 10,000 autoApproveLimit -> APPROVED)
-        LeasingApplicationRequest request = new LeasingApplicationRequest(
-                customer.getId(),
-                new BigDecimal("5000.00"),
-                "Toyota Corolla",
-                null
-        );
+        LeasingApplicationRequest request = LeasingApplicationRequest.builder()
+                .customerId(customer.getId())
+                .amount(new BigDecimal("5000.00"))
+                .vehicleModel("Toyota Corolla")
+                .build();
 
         Long appId = createApplication(request);
         assertDecisionResult(appId, LeasingApplicationStatus.APPROVED);
@@ -99,11 +97,12 @@ class LeasingApplicationIntegrationTest {
 
     // Helper methods for clean test setup
     private Customer createCustomer(String name, String email, BigDecimal income) {
-        Customer customer = new Customer();
-        customer.setFirstName(name);
-        customer.setLastName("Test");
-        customer.setEmail(email);
-        customer.setIncome(income);
+        Customer customer = Customer.builder()
+                .firstName(name)
+                .lastName("Test")
+                .email(email)
+                .income(income)
+                .build();
         return customerRepository.save(customer);
     }
 

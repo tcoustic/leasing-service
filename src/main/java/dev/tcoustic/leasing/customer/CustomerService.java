@@ -17,10 +17,12 @@ public class CustomerService {
         if (customerRepository.existsByEmail(request.email())) {
             throw new IllegalArgumentException("Email already in use");
         }
-        Customer customer = new Customer();
-        customer.setFirstName(request.firstName());
-        customer.setLastName(request.lastName());
-        customer.setEmail(request.email());
+        Customer customer = Customer.builder()
+                .firstName(request.firstName())
+                .lastName(request.lastName())
+                .email(request.email())
+                .income(request.income())
+                .build();
         return customerRepository.save(customer);
     }
 
