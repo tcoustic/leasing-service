@@ -108,6 +108,7 @@ class LeasingApplicationIntegrationTest {
 
     private Long createApplication(LeasingApplicationRequest request) throws Exception {
         String response = mockMvc.perform(post("/api/leasing-applications")
+                        .with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user("admin").roles("EMPLOYEE"))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isCreated())
@@ -117,7 +118,8 @@ class LeasingApplicationIntegrationTest {
     }
 
     private void assertDecisionResult(Long applicationId, LeasingApplicationStatus expectedStatus) throws Exception {
-        mockMvc.perform(post("/api/leasing-applications/{id}/decision", applicationId))
+        mockMvc.perform(post("/api/leasing-applications/{id}/decision", applicationId)
+                        .with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user("admin").roles("EMPLOYEE")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value(expectedStatus.name()));
     }

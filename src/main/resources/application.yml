@@ -25,3 +25,7 @@ leasing:
     auto-reject-limit: 100000.00
     approve-ratio: 3.0
     reject-ratio: 6.0
+  security:
+    jwt:
+      secret: YourSuperSecretKeyForJwtSigningThatMustBeLongEnoughForHS256
+      expiration: 86400000 # 24 hours in milliseconds

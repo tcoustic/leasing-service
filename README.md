@@ -6,8 +6,6 @@ A backend service built with **Spring Boot 4**, **PostgreSQL**, and **Flyway**, 
 
 ## Intended Usage & Practice Sandbox
 
-## Intended Usage & Practice Sandbox
-
 This service is intentionally designed to be lightweight, self-contained, and deterministic, making it an ideal local backend sandbox for:
 
 * **Frontend UI Exercises (React / Vue / Svelte / Angular):**
